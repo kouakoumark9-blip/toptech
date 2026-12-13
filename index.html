@@ -520,6 +520,8 @@ footer .fs{display:flex;gap:20px}
 #bk{background:rgba(20,24,28,.55);color:#fff;border:1.5px solid rgba(255,255,255,.85);padding:9px 18px;font:700 14px/1 'Lato',sans-serif;letter-spacing:.04em;cursor:pointer;border-radius:2px;backdrop-filter:blur(2px)}
 #bk:hover{background:var(--or);border-color:var(--or)}
 @media(max-width:700px){.bkw{top:12px}#bk{padding:8px 14px;font-size:13px}}
+
+@media(min-width:1041px){#sh{transition:transform .28s ease;will-change:transform}#sh.cp{transform:translateY(calc(-1 * var(--cut,0px)));box-shadow:0 3px 14px rgba(0,0,0,.12)}}
 </style>
 </head>
 <body>
@@ -1075,6 +1077,10 @@ var navN=0;
 addEventListener('hashchange',function(){navN++;route();var h=location.hash.slice(1);document.getElementById('bkw').hidden=!h||h==='accueil'||h==='devis'});
 document.getElementById('bk').addEventListener('click',function(){if(navN>0)history.back();else location.hash='#accueil'});
 route();document.getElementById('bkw').hidden=!location.hash||location.hash==='#accueil'||location.hash==='#devis';
+
+(function(){var sh=document.getElementById('sh');function cut(){var t=sh.querySelector('.top'),h=sh.querySelector('.hd');sh.style.setProperty('--cut',((t?t.offsetHeight:0)+(h?h.offsetHeight:0))+'px')}
+function st(){var on=innerWidth>1040&&scrollY>(sh.classList.contains('cp')?30:140);sh.classList.toggle('cp',on)}
+cut();addEventListener('resize',function(){cut();st()});addEventListener('load',cut);addEventListener('scroll',st,{passive:true});st()})();
 </script>
 </body>
 </html>
