@@ -508,6 +508,12 @@ footer .lg{flex-shrink:0}footer .fc2{white-space:nowrap;flex-shrink:0;display:fl
 footer .bot{padding:0;text-align:left}footer .fb2{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px;grid-template-columns:none;font-size:13px}
 footer .fs{display:flex;gap:20px}
 @media(max-width:900px){footer .wrap.fm{flex-direction:column;text-align:center;gap:18px}footer .fn{justify-content:center}footer .fb2{flex-direction:column;text-align:center;gap:8px}}
+
+.hero{justify-content:center;text-align:center}
+.hero .in{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:1140px;margin:0 auto}
+.hero .in>*{max-width:900px}
+.hero h1{text-align:center;letter-spacing:.01em;margin-bottom:28px}
+.hero .btns{justify-content:center}
 </style>
 </head>
 <body>
@@ -1056,7 +1062,7 @@ function route(){
  document.title=T[h];
  if(anchor)document.getElementById('devis').scrollIntoView({behavior:'smooth'});else window.scrollTo(0,0);
 }
-var up=document.getElementById('up');addEventListener('scroll',function(){up.classList.toggle('on',scrollY>400)},{passive:true});up.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+var up=document.getElementById('up');addEventListener('scroll',function(){up.classList.toggle('on',scrollY>400)},{passive:true});up.addEventListener('click',function(){scrollTo({top:0,behavior:'instant'})});
 (function(){var h=document.getElementById('sh');function pad(){document.body.style.paddingTop=h.offsetHeight+'px'}pad();addEventListener('resize',pad);addEventListener('load',pad);if(window.ResizeObserver)new ResizeObserver(pad).observe(h);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pad)})();
 addEventListener('hashchange',route);route();
 </script>
