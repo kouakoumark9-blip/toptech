@@ -514,6 +514,12 @@ footer .fs{display:flex;gap:20px}
 .hero .in>*{max-width:900px}
 .hero h1{text-align:center;letter-spacing:.01em;margin-bottom:28px}
 .hero .btns{justify-content:center}
+
+.bkw{position:absolute;top:16px;left:0;right:0;z-index:20}
+.bkw[hidden]{display:none}
+#bk{background:rgba(20,24,28,.55);color:#fff;border:1.5px solid rgba(255,255,255,.85);padding:9px 18px;font:700 14px/1 'Lato',sans-serif;letter-spacing:.04em;cursor:pointer;border-radius:2px;backdrop-filter:blur(2px)}
+#bk:hover{background:var(--or);border-color:var(--or)}
+@media(max-width:700px){.bkw{top:12px}#bk{padding:8px 14px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -547,7 +553,8 @@ footer .fs{display:flex;gap:20px}
 
 </header>
 
-<main id="contenu">
+<main id="contenu" style="position:relative">
+<div class="bkw" id="bkw" hidden><div class="wrap"><button type="button" id="bk" aria-label="Retour à la page précédente">← Retour</button></div></div>
 <div class="page" id="p-accueil">
 <div class="hero" id="accueil" role="img" aria-label="Topographe avec un récepteur GNSS sur un terrain"><div class="in">
  <h1><span>Du bornage au chantier,</span><span>la précision au centimètre.</span></h1>
@@ -1064,7 +1071,10 @@ function route(){
 }
 var up=document.getElementById('up');addEventListener('scroll',function(){up.classList.toggle('on',scrollY>400)},{passive:true});up.addEventListener('click',function(){scrollTo({top:0,behavior:'instant'})});
 (function(){var h=document.getElementById('sh');function pad(){document.body.style.paddingTop=h.offsetHeight+'px'}pad();addEventListener('resize',pad);addEventListener('load',pad);if(window.ResizeObserver)new ResizeObserver(pad).observe(h);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pad)})();
-addEventListener('hashchange',route);route();
+var navN=0;
+addEventListener('hashchange',function(){navN++;route();var h=location.hash.slice(1);document.getElementById('bkw').hidden=!h||h==='accueil'||h==='devis'});
+document.getElementById('bk').addEventListener('click',function(){if(navN>0)history.back();else location.hash='#accueil'});
+route();document.getElementById('bkw').hidden=!location.hash||location.hash==='#accueil'||location.hash==='#devis';
 </script>
 </body>
 </html>
